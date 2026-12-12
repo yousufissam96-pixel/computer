@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101812">
+<title>FOOTBALL PRO – مدربي الشخصي</title>
+<style>
+:root{--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--gold:#d7b65b;--green:#7bd88f;--text:#f4f6f2;--muted:#aab6ac;--line:#29372d;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2c20 0,#0b100d 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:25px 18px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-weight:900;letter-spacing:1.5px;color:var(--gold);font-size:13px}
+h1{font-size:27px;margin:8px 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:760px;margin:auto;padding:16px;display:grid;gap:14px}
+.card{background:linear-gradient(145deg,var(--panel),#101711);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 8px 24px #0003}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:12px;color:var(--gold);font-weight:800}
+h2{font-size:18px;margin:5px 0 12px}h3{font-size:16px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}
+.pill{border:1px solid #425344;border-radius:999px;padding:6px 10px;color:var(--green);font-size:12px}
+button,select,input{font:inherit}
+button{border:0;border-radius:12px;padding:12px 15px;background:var(--gold);color:#17170f;font-weight:800;cursor:pointer}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+button.green{background:var(--green);color:#0b160d}
+button.danger{background:#3a2020;color:#ffdede;border:1px solid #633737}
+button:disabled{opacity:.45;cursor:not-allowed}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{background:var(--panel2);padding:13px;border-radius:13px}
+.stat strong{display:block;font-size:23px;color:var(--gold)}
+.stat span{font-size:12px;color:var(--muted)}
+.progress{height:9px;background:#29352d;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .2s}
+.daylist{display:grid;gap:8px}
+.day{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px;background:var(--panel2);border-radius:12px}
+.day b{font-size:14px}.day small{display:block;color:var(--muted);margin-top:3px}
+.exercise{padding:13px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;margin-top:9px}
+.exercise p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.6}
+.timer{text-align:center;padding:18px;background:#0d150f;border-radius:15px;margin:12px 0}
+#time{font-size:48px;font-weight:900;letter-spacing:2px;color:var(--gold);font-variant-numeric:tabular-nums}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+input[type=time],input[type=number],select{background:#0d150f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}
+label{font-size:13px;color:var(--muted);display:block;margin:8px 0}
+.check{display:flex;gap:9px;align-items:flex-start;margin:10px 0;color:var(--text);font-size:14px}
+.check input{accent-color:var(--green);width:18px;height:18px;margin-top:2px}
+.notice{border-right:3px solid var(--gold);padding:10px 12px;background:#262316;border-radius:8px;color:#eee2b8;font-size:12px;line-height:1.7}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 16px 25px}
+.hidden{display:none!important}
+
+.exercise button{padding:9px 12px;font-size:13px}
+.exercise-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.exercise-illustration{width:100%;max-width:190px;height:118px;display:block;margin:8px auto 4px;background:#0d150f;border:1px solid var(--line);border-radius:13px}
+.modal-backdrop{position:fixed;inset:0;background:#000b;z-index:50;display:none;align-items:flex-end;justify-content:center;padding:12px}
+.modal-backdrop.show{display:flex}
+.modal{width:min(100%,620px);max-height:88vh;overflow:auto;background:#121b15;border:1px solid #405143;border-radius:20px;padding:17px;box-shadow:0 20px 60px #0009}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.modal-close{background:var(--panel2);color:var(--text);padding:8px 12px}
+.modal svg{width:100%;max-width:300px;height:175px;display:block;margin:12px auto;background:#0b140e;border-radius:14px;border:1px solid var(--line)}
+.video-panel{margin:12px 0;padding:13px;background:#0d150f;border:1px solid #354638;border-radius:14px}
+
+@media(max-width:430px){h1{font-size:23px}.grid{grid-template-columns:1fr 1fr}main{padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FOOTBALL PRO • PERSONAL TRAINER</div>
+  <h1>مدربي الكروي ⚽</h1>
+  <p>سرعة • مرونة • رشاقة • قوة • مهارات</p>
+</header>
+<main>
+
+  <section class="card" id="playerProfile">
+    <div class="eyebrow">PLAYER ID • ملف اللاعب</div>
+    <h2>بيانات اللاعب الشخصية</h2>
+    <div class="row" style="align-items:flex-start">
+      <div style="width:94px;min-width:94px">
+        <img id="profilePreview" alt="صورتك الشخصية" src="" style="display:none;width:94px;height:94px;object-fit:cover;border-radius:18px;border:1px solid var(--line)">
+        <div id="profilePlaceholder" style="width:94px;height:94px;border-radius:18px;background:var(--panel2);display:grid;place-items:center;border:1px dashed #526354">
+          <span style="font-size:34px">⚽</span>
+        </div>
+      </div>
+      <div style="flex:1;min-width:170px">
+        <label for="profilePhoto">صورتك الشخصية (اختياري)</label>
+        <input id="profilePhoto" type="file" accept="image/*" capture="user" style="max-width:100%">
+        <p class="muted">الصورة تبقى على هذا الجهاز ولا تُرفع إلى خادم.</p>
+      </div>
+    </div>
+    <label for="playerName">اسم اللاعب</label>
+    <input id="playerName" type="text" maxlength="35" placeholder="اكتب اسمك" style="width:100%">
+    <label for="playerPosition">مركزك في الملعب</label>
+    <select id="playerPosition" style="width:100%">
+      <option value="RB">ظهير أيمن (RB)</option>
+      <option value="CM">وسط (CM)</option>
+      <option value="RW">جناح أيمن (RW)</option>
+      <option value="LB">ظهير أيسر (LB)</option>
+      <option value="CB">قلب دفاع (CB)</option>
+      <option value="ST">مهاجم (ST)</option>
+      <option value="GK">حارس مرمى (GK)</option>
+    </select>
+    <div class="grid">
+      <div><label for="playerHeight">الطول بالسنتيمتر (اختياري)</label><input id="playerHeight" type="number" min="80" max="230" placeholder="مثلاً 175" style="width:100%"></div>
+      <div><label for="playerWeight">الوزن بالكيلوغرام (اختياري)</label><input id="playerWeight" type="number" min="20" max="200" step="0.1" placeholder="مثلاً 60" style="width:100%"></div>
+    </div>
+    <label for="playerPulse">نبض القلب من ساعة/جهاز قياس (اختياري)</label>
+    <input id="playerPulse" type="number" min="35" max="220" placeholder="قراءة النبض بالدقيقة" style="width:100%">
+    <p class="muted">النبض يُسجَّل كقراءة فقط دون تشخيص أو تقييم طبي. لا يمكن للكاميرا أو الصورة قياس نبضك بدقة.</p>
+    <button class="green" style="width:100%;margin-top:10px" onclick="savePlayerProfile()">حفظ ملف اللاعب</button>
+    <div id="profileSummary" class="notice" style="margin-top:12px">أدخل بياناتك الاختيارية واحفظ ملفك.</div>
+    <div class="notice" style="margin-top:10px">حماية البصمة لا تعمل من صفحة HTML عادية في Acode. استخدم قفل الهاتف نفسه، ولا تكتب رمز القفل أو كلمة مرورك داخل هذا التطبيق.</div>
+  </section>
+
+  <section class="card">
+    <div class="row"><div><div class="eyebrow">لوحة اللاعب</div><h2 id="todayTitle">خطة اليوم</h2></div><span class="pill" id="todayType">تحميل...</span></div>
+    <p class="muted" id="todayText">جاري تجهيز تدريبك.</p>
+    <div class="grid">
+      <div class="stat"><strong id="doneCount">0</strong><span>تمارين مكتملة اليوم</span></div>
+      <div class="stat"><strong id="weekCount">0</strong><span>إنجازات هذا الأسبوع</span></div>
+    </div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <div class="muted" id="progressText">ابدأ بأول تمرين.</div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">خطة الأسبوع</div><h2>جدولك التدريبي</h2>
+    <div class="daylist" id="weekPlan"></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><div><div class="eyebrow">مدربك اليومي</div><h2>ماذا أفعل الآن؟</h2></div><span class="pill" id="sessionLabel">—</span></div>
+    <div id="exerciseList"></div>
+    <div class="notice" style="margin-top:12px">نفّذ التمارين بهدوء وبأسلوب صحيح. إذا شعرت بألم أو دوخة أو تعب غير معتاد، أوقف التمرين وأخبر ولي أمرك أو مدربك.</div>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">مؤقت التدريب</div><h2 id="timerTitle">مؤقت التمرين</h2>
+    <div class="timer"><div id="time">00:30</div><div class="muted" id="timerStatus">جاهز؟ اضغط ابدأ</div></div>
+    <div class="controls">
+      <button id="startBtn" onclick="startTimer()">ابدأ</button>
+      <button class="secondary" onclick="pauseTimer()">إيقاف مؤقت</button>
+      <button class="secondary" onclick="resetTimer()">إعادة</button>
+    </div>
+    <p class="muted">المؤقت يعمل عندما تكون الصفحة مفتوحة. اسمح بالإشعارات إن أردت تنبيهاً عند انتهاء الوقت، حسب دعم المتصفح.</p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">منبه التدريب</div><h2>ذكّرني بموعد التمرين</h2>
+    <label for="alarmTime">وقت التذكير</label>
+    <div class="row"><input id="alarmTime" type="time" value="17:00"><button onclick="saveAlarm()">حفظ المنبه</button></div>
+    <p class="muted" id="alarmInfo">لم يتم ضبط منبه بعد.</p>
+    <button class="secondary" onclick="enableNotifications()">تفعيل إشعارات المتصفح</button>
+    <p class="muted">ملاحظة: منبه صفحة الويب ليس منبهاً مضموناً إذا أغلقت الصفحة أو أوقف الهاتف المتصفح. لضمان التذكير، استخدم تطبيق الساعة في الهاتف أيضاً.</p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">تركيز اللاعب</div><h2>وضع التركيز</h2>
+    <p class="muted">يشغّل شاشة التدريب ويذكّرك بالابتعاد عن المشتتات. لا يستطيع الموقع إغلاق التطبيقات الأخرى أو التحكم بها على أندرويد.</p>
+    <button class="green" onclick="focusMode()">تشغيل وضع التركيز</button>
+    <button class="secondary" onclick="exitFocus()">إنهاء وضع التركيز</button>
+    <p class="muted" id="focusStatus">وضع التركيز متوقف.</p>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">تقدمك</div><h2>سجل الإنجاز</h2>
+    <p class="muted">يُحفظ تقدمك على هذا الجهاز فقط باستخدام التخزين المحلي للمتصفح.</p>
+    <button class="danger" onclick="resetProgress()">مسح سجل الإنجاز</button>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="exerciseModal" role="dialog" aria-modal="true" aria-labelledby="modalExerciseTitle" onclick="if(event.target===this)closeExercise()">
+  <div class="modal">
+    <div class="modal-head"><div><div class="eyebrow">شرح التمرين</div><h2 id="modalExerciseTitle">التمرين</h2></div><button class="modal-close" onclick="closeExercise()">إغلاق ✕</button></div>
+    <div id="modalIllustration"></div>
+    <div class="pill" id="modalDuration">المدة</div>
+    <p id="modalDescription" class="muted"></p>
+    <div class="video-panel">
+      <div class="eyebrow">VIDEO GUIDE • شرح بالفيديو</div>
+      <p class="muted" style="margin:5px 0 10px">افتح فيديوهات تشرح نفس التمرين أو أقرب حركة له، وشاهد الأداء قبل أن تبدأ.</p>
+      <button class="green" style="width:100%" onclick="watchExerciseVideo()">▶ شاهد فيديو شرح التمرين</button>
+      <p class="muted" style="font-size:11px;margin:8px 0 0">يفتح الفيديو في YouTube؛ اختر شرحاً واضحاً ومناسباً لعمرك، واتبع تعليمات مدرب الأكاديمية.</p>
+    </div>
+    <div class="notice">نفّذ الحركة ببطء وتحكم. إذا شعرت بألم، توقف ولا تجبر جسمك.</div>
+    <div class="controls" style="margin-top:14px">
+      <button onclick="startExerciseTimer()">ابدأ مؤقت التمرين</button>
+      <button class="green" id="modalDoneButton" onclick="completeCurrentExercise()">أنجزت التمرين ✓</button>
+    </div>
+  </div>
+</div>
+
+<footer>FOOTBALL PRO • تدرب بذكاء، وتطور بالتدريج.</footer>
+
+<script>
+const plan = {
+  0:{name:"الأحد",type:"استشفاء",desc:"يوم خفيف بعد الأكاديمية: حركة مريحة ومرونة بدون إجهاد.",items:[
+    ["مشي خفيف","5 دقائق","امشِ براحة لتنشيط الجسم."],
+    ["مرونة الكاحل","دقيقتان","حرّك الكاحل بهدوء لكل قدم."],
+    ["تمدد الفخذ والساق","4 دقائق","تمدد لطيف دون ألم، 15–20 ثانية لكل جهة."]
+  ]},
+  1:{name:"الاثنين",type:"الأكاديمية",desc:"اليوم تدريب الأكاديمية. اتبع تعليمات المدرب ولا تضف حصة سرعة قوية.",items:[
+    ["إحماء الأكاديمية","حسب المدرب","ابدأ بإحماء تدريجي وحركات ديناميكية."],
+    ["تدريب الفريق","حسب المدرب","ركّز على اللمسة الأولى والتمرير والتمركز."],
+    ["تهدئة بعد التدريب","5 دقائق","مشي خفيف وتمدد لطيف."]
+  ]},
+  2:{name:"الثلاثاء",type:"قوة وتوازن خفيف",desc:"تقوية عامة بوزن الجسم وبطريقة مريحة.",items:[
+    ["Squat","2 × 8","انزل بمدى مريح، والركبتان باتجاه أصابع القدم."],
+    ["Glute Bridge","2 × 10","ارفع الحوض بهدوء مع ثبات الجذع."],
+    ["Bird Dog","2 × 6 لكل جهة","مد الذراع والرجل المعاكسة مع الحفاظ على التوازن."],
+    ["رفع الكعب","2 × 10","ارفع الكعبين وأنزلهما بتحكم."]
+  ]},
+  3:{name:"الأربعاء",type:"سرعة ورشاقة",desc:"حصة قصيرة بجودة عالية. لا تواصل إذا تراجع أسلوب الحركة أو شعرت بالتعب.",items:[
+    ["إحماء ديناميكي","8–10 دقائق","مشي سريع، هرولة خفيفة، تحريك المفاصل."],
+    ["انطلاقات قصيرة","4 × 5 أمتار","انطلق بسرعة مريحة مع راحة 60–90 ثانية بين المحاولات."],
+    ["تغيير اتجاه بسيط","3 جولات","تحرك بين علامتين متباعدتين مع تحكم وتوقف متوازن."],
+    ["تهدئة","5 دقائق","مشي هادئ وتنفس طبيعي."]
+  ]},
+  4:{name:"الخميس",type:"مهارات خفيفة",desc:"حصة بالكرة بدون إجهاد قبل الأكاديمية يوم الجمعة.",items:[
+    ["لمسات بالكرة","3 دقائق","لمسات خفيفة بباطن القدمين."],
+    ["تمرير على الحائط","3 × 10","مرر واستقبل بكلتا القدمين إذا توفر مكان آمن."],
+    ["قيادة الكرة","4 دقائق","تحكم بالكرة حول علامات ثابتة وبسرعة مريحة."],
+    ["مرونة لطيفة","5 دقائق","حركة مريحة للفخذ والكاحل والساق."]
+  ]},
+  5:{name:"الجمعة",type:"الأكاديمية",desc:"اليوم تدريب الأكاديمية. أعطِ الأولوية لتوجيهات المدرب.",items:[
+    ["إحماء الأكاديمية","حسب المدرب","ابدأ تدريجياً."],
+    ["تدريب الفريق","حسب المدرب","ركّز على اللعب الجماعي والقرارات السريعة."],
+    ["تهدئة بعد التدريب","5 دقائق","مشي خفيف وتمدد مريح."]
+  ]},
+  6:{name:"السبت",type:"مهارات ومرونة",desc:"تطوير التحكم والتمرير مع مرونة خفيفة.",items:[
+    ["إحماء","5 دقائق","حركة ديناميكية خفيفة."],
+    ["تحكم بالكرة","5 دقائق","لمسات قصيرة مع رفع الرأس بين الحين والآخر."],
+    ["تمرير واستقبال","3 × 10","استقبل الكرة ثم مرر بدقة."],
+    ["تمدد لطيف","5 دقائق","تمدد مريح دون ضغط أو ألم."]
+  ]}
+};
+const today = new Date().getDay();
+const data = plan[today];
+const keyDate = new Date().toISOString().slice(0,10);
+let completed = JSON.parse(localStorage.getItem("fp_done_"+keyDate)||"[]");
+let timerSeconds=30, remaining=30, timerInterval=null, alarmInterval=null, alarmFired="";
+const $ = id => document.getElementById(id);
+
+function render(){
+  let savedP={};try{savedP=JSON.parse(localStorage.getItem("fp_player_profile")||"{}")}catch(e){}
+  $("todayTitle").textContent="خطة "+data.name+(savedP.name?" — "+savedP.name:"");
+  $("todayType").textContent=data.type;
+  $("todayText").textContent=data.desc;
+  $("sessionLabel").textContent=data.type;
+  $("exerciseList").innerHTML="";
+  data.items.forEach((it,i)=>{
+    const div=document.createElement("div");div.className="exercise";
+    const checked=completed.includes(i);
+    div.innerHTML=`<div class="row"><h3>${i+1}. ${it[0]}</h3><span class="pill">${it[1]}</span></div>
+      <p>${it[2]}</p>
+      <div class="exercise-actions">
+        <button class="secondary" onclick="openExercise(${i})">افتح التمرين والصورة 👁</button>
+        <button class="${checked?'green':'secondary'}" onclick="toggleDone(${i},${!checked})">${checked?'تم الإنجاز ✓':'تسجيل الإنجاز'}</button>
+      </div>`;
+    $("exerciseList").appendChild(div);
+  });
+  $("doneCount").textContent=completed.length;
+  $("progressBar").style.width=(completed.length/data.items.length*100)+"%";
+  $("progressText").textContent=`أنجزت ${completed.length} من ${data.items.length} تمارين اليوم.`;
+  $("weekPlan").innerHTML="";
+  [6,0,1,2,3,4,5].forEach(d=>{
+    const p=plan[d], el=document.createElement("div");el.className="day";
+    el.innerHTML=`<div><b>${p.name}</b><small>${p.type}</small></div><span class="pill">${d===today?"اليوم":d===1||d===5?"أكاديمية":"الخطة"}</span>`;
+    $("weekPlan").appendChild(el);
+  });
+  const all=Object.keys(localStorage).filter(k=>k.startsWith("fp_done_"));
+  let total=0;all.forEach(k=>{try{total+=JSON.parse(localStorage.getItem(k)||"[]").length}catch(e){}});
+  $("weekCount").textContent=total;
+}
+function toggleDone(i,v){
+  if(v&&!completed.includes(i))completed.push(i);
+  if(!v)completed=completed.filter(x=>x!==i);
+  localStorage.setItem("fp_done_"+keyDate,JSON.stringify(completed));render();
+}
+function showTime(){const m=String(Math.floor(remaining/60)).padStart(2,"0"),s=String(remaining%60).padStart(2,"0");$("time").textContent=m+":"+s;}
+function startTimer(){
+  if(timerInterval)return;
+  $("timerStatus").textContent="التدريب جارٍ…";
+  timerInterval=setInterval(()=>{
+    if(remaining>0){remaining--;showTime();}
+    else{clearInterval(timerInterval);timerInterval=null;$("timerStatus").textContent="انتهى الوقت! خذ راحتك.";beep();if("Notification"in window&&Notification.permission==="granted")new Notification("FOOTBALL PRO",{body:"انتهى وقت التمرين. خذ راحة."});}
+  },1000);
+}
+function pauseTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;$("timerStatus").textContent="المؤقت متوقف مؤقتاً.";}}
+function resetTimer(){pauseTimer();remaining=timerSeconds;showTime();$("timerStatus").textContent="جاهز؟ اضغط ابدأ";}
+function beep(){
+  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=740;g.gain.value=.08;o.start();o.stop(c.currentTime+.35);}catch(e){}
+}
+async function enableNotifications(){
+  if(!("Notification"in window)){alert("المتصفح لا يدعم الإشعارات.");return;}
+  const p=await Notification.requestPermission();
+  alert(p==="granted"?"تم تفعيل الإشعارات.":"لم يتم السماح بالإشعارات.");
+}
+function saveAlarm(){
+  const t=$("alarmTime").value;if(!t){alert("اختر وقتاً أولاً.");return;}
+  localStorage.setItem("fp_alarm",t);$("alarmInfo").textContent="تم ضبط التذكير على "+t+". اترك الصفحة مفتوحة ليعمل تنبيه الويب.";
+}
+function checkAlarm(){
+  const t=localStorage.getItem("fp_alarm");if(!t)return;
+  const now=new Date(),hh=String(now.getHours()).padStart(2,"0"),mm=String(now.getMinutes()).padStart(2,"0"),stamp=now.toDateString()+t;
+  if(hh+":"+mm===t&&alarmFired!==stamp){
+    alarmFired=stamp;beep();$("alarmInfo").textContent="حان وقت التدريب! افتح خطة اليوم.";
+    if("Notification"in window&&Notification.permission==="granted")new Notification("موعد تدريبك ⚽",{body:"افتح FOOTBALL PRO وابدأ خطتك."});
+    else alert("حان وقت تدريبك! افتح FOOTBALL PRO.");
+  }
+}
+function focusMode(){
+  document.body.requestFullscreen?.().catch(()=>{});
+  $("focusStatus").textContent="وضع التركيز مفعّل. أبقِ صفحة التدريب مفتوحة وابتعد عن المشتتات.";
+}
+function exitFocus(){if(document.fullscreenElement)document.exitFullscreen?.();$("focusStatus").textContent="وضع التركيز متوقف.";}
+function resetProgress(){if(confirm("هل تريد مسح سجل الإنجاز المحفوظ على هذا الجهاز؟")){Object.keys(localStorage).filter(k=>k.startsWith("fp_done_")).forEach(k=>localStorage.removeItem(k));completed=[];render();}}
+const savedAlarm=localStorage.getItem("fp_alarm");if(savedAlarm){$("alarmTime").value=savedAlarm;$("alarmInfo").textContent="التذكير مضبوط على "+savedAlarm+".";}
+loadPlayerProfile();
+
+
+let currentExerciseIndex = null;
+function exerciseSvg(title){
+  const lower=title.toLowerCase();
+  let figure = "";
+  if(title.includes("Squat") || title.includes("اندفاع") || title.includes("Lunge")){
+    figure = `<circle cx="150" cy="38" r="13" fill="#d7b65b"/><path d="M150 52 L150 91 L121 111 M150 91 L178 111 M150 66 L122 82 M150 66 L178 82" stroke="#7bd88f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M121 111 L105 139 M178 111 L194 139" stroke="#d7b65b" stroke-width="8" stroke-linecap="round"/><path d="M80 145 H220" stroke="#526354" stroke-width="3"/>`;
+  }else if(title.includes("Bridge") || title.includes("الحوض")){
+    figure = `<circle cx="105" cy="90" r="12" fill="#d7b65b"/><path d="M118 94 Q153 45 188 91 L220 120 M118 96 L85 122" stroke="#7bd88f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M68 130 H235" stroke="#526354" stroke-width="4"/>`;
+  }else if(title.includes("Bird Dog") || title.includes("توازن")){
+    figure = `<circle cx="103" cy="72" r="12" fill="#d7b65b"/><path d="M115 78 L172 94 L199 69 M145 87 L130 125 M166 92 L184 126 M171 94 L222 72" stroke="#7bd88f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M65 139 H240" stroke="#526354" stroke-width="4"/>`;
+  }else if(title.includes("كاحل") || title.includes("الكعب") || title.includes("الساق")){
+    figure = `<path d="M142 35 L142 95 L126 124 L183 124" stroke="#7bd88f" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M120 135 H202" stroke="#526354" stroke-width="4"/><path d="M205 110 Q230 90 210 72" stroke="#d7b65b" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M201 69 L211 72 L207 82" stroke="#d7b65b" stroke-width="4" fill="none"/>`;
+  }else if(title.includes("تمرير") || title.includes("الكرة") || title.includes("لمسات") || title.includes("قيادة")){
+    figure = `<circle cx="90" cy="48" r="12" fill="#d7b65b"/><path d="M90 62 L108 99 L78 127 M108 99 L139 121 M98 78 L67 93 M98 78 L130 75" stroke="#7bd88f" stroke-width="8" stroke-linecap="round" fill="none"/><circle cx="169" cy="129" r="15" fill="none" stroke="#d7b65b" stroke-width="5"/><path d="M182 118 L218 87" stroke="#d7b65b" stroke-width="4" stroke-linecap="round"/><path d="M208 88 L219 86 L217 98" stroke="#d7b65b" stroke-width="4" fill="none"/>`;
+  }else if(title.includes("انطلاق") || title.includes("Sprint") || title.includes("سرعة") || title.includes("مشي") || title.includes("هرولة")){
+    figure = `<circle cx="135" cy="38" r="12" fill="#d7b65b"/><path d="M133 52 L116 88 L151 101 L180 78 M116 88 L86 111 M151 101 L130 133 M151 101 L190 126 M119 69 L82 78 M119 69 L151 58" stroke="#7bd88f" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M40 145 H250" stroke="#526354" stroke-width="4"/><path d="M210 45 L238 45 M220 32 L238 45 L220 58" stroke="#d7b65b" stroke-width="4" fill="none"/>`;
+  }else{
+    figure = `<circle cx="150" cy="37" r="12" fill="#d7b65b"/><path d="M150 51 L150 96 M150 65 L112 85 M150 65 L188 85 M150 96 L121 132 M150 96 L179 132" stroke="#7bd88f" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M80 145 H220" stroke="#526354" stroke-width="4"/>`;
+  }
+  return `<svg viewBox="0 0 300 175" role="img" aria-label="رسم توضيحي مبسط للتمرين"><path d="M12 148 H288" stroke="#29372d" stroke-width="2"/>${figure}<text x="150" y="166" text-anchor="middle" fill="#aab6ac" font-size="10">رسم توضيحي مبسط للحركة</text></svg>`;
+}
+function openExercise(i){
+  currentExerciseIndex=i;
+  const it=data.items[i];
+  $("modalExerciseTitle").textContent=it[0];
+  $("modalDuration").textContent=it[1];
+  $("modalDescription").textContent=it[2];
+  $("modalIllustration").innerHTML=exerciseSvg(it[0]);
+  $("modalDoneButton").textContent=completed.includes(i)?"تم تسجيل الإنجاز ✓":"أنجزت التمرين ✓";
+  $("exerciseModal").classList.add("show");
+}
+function watchExerciseVideo(){
+  if(currentExerciseIndex===null)return;
+  const title=data.items[currentExerciseIndex][0];
+  const query=encodeURIComponent(title+" football training exercise tutorial demonstration");
+  window.open("https://www.youtube.com/results?search_query="+query,"_blank","noopener");
+}
+function closeExercise(){$("exerciseModal").classList.remove("show");}
+function completeCurrentExercise(){
+  if(currentExerciseIndex===null)return;
+  toggleDone(currentExerciseIndex,true);
+  $("modalDoneButton").textContent="تم تسجيل الإنجاز ✓";
+}
+function startExerciseTimer(){
+  const it=data.items[currentExerciseIndex];
+  let seconds=30;
+  const match=it[1].match(/(\d+)\s*دقيقة/);
+  if(match)seconds=Number(match[1])*60;
+  const reps=it[1].match(/(\d+)\s*×\s*(\d+)/);
+  if(reps)seconds=45;
+  pauseTimer();remaining=seconds;showTime();$("timerStatus").textContent="مؤقت: "+it[0];closeExercise();startTimer();
+}
+
+function loadPlayerProfile(){
+  let prof={};
+  try{prof=JSON.parse(localStorage.getItem("fp_player_profile")||"{}")}catch(e){}
+  if(prof.name)$("playerName").value=prof.name;
+  if(prof.position)$("playerPosition").value=prof.position;
+  if(prof.height)$("playerHeight").value=prof.height;
+  if(prof.weight)$("playerWeight").value=prof.weight;
+  if(prof.pulse)$("playerPulse").value=prof.pulse;
+  if(prof.photo){
+    $("profilePreview").src=prof.photo;
+    $("profilePreview").style.display="block";
+    $("profilePlaceholder").style.display="none";
+  }
+  updateProfileSummary(prof);
+}
+function updateProfileSummary(prof){
+  const names={RB:"ظهير أيمن",CM:"وسط",RW:"جناح أيمن",LB:"ظهير أيسر",CB:"قلب دفاع",ST:"مهاجم",GK:"حارس مرمى"};
+  const parts=[];
+  if(prof.name)parts.push("اللاعب: "+prof.name);
+  if(prof.position)parts.push("المركز: "+(names[prof.position]||prof.position));
+  if(prof.height)parts.push("الطول: "+prof.height+" سم");
+  if(prof.weight)parts.push("الوزن: "+prof.weight+" كغ");
+  if(prof.pulse)parts.push("آخر نبض مسجل: "+prof.pulse+" نبضة/دقيقة");
+  $("profileSummary").textContent=parts.length?parts.join(" • "):"لم تحفظ بيانات بعد. يمكنك ترك أي خانة اختيارية فارغة.";
+  if(prof.name)$("todayTitle").textContent="خطة "+data.name+" — "+prof.name;
+}
+function savePlayerProfile(){
+  const name=$("playerName").value.trim();
+  const position=$("playerPosition").value;
+  const height=$("playerHeight").value;
+  const weight=$("playerWeight").value;
+  const pulse=$("playerPulse").value;
+  if(height&&(Number(height)<80||Number(height)>230)){alert("تحقق من قيمة الطول.");return;}
+  if(weight&&(Number(weight)<20||Number(weight)>200)){alert("تحقق من قيمة الوزن.");return;}
+  if(pulse&&(Number(pulse)<35||Number(pulse)>220)){alert("تحقق من قراءة النبض.");return;}
+  let old={};try{old=JSON.parse(localStorage.getItem("fp_player_profile")||"{}")}catch(e){}
+  const prof={name,position,height,weight,pulse,photo:old.photo||""};
+  localStorage.setItem("fp_player_profile",JSON.stringify(prof));
+  updateProfileSummary(prof);
+  alert("تم حفظ ملف اللاعب على هذا الجهاز.");
+}
+$("profilePhoto").addEventListener("change",function(ev){
+  const file=ev.target.files&&ev.target.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("اختر صورة فقط.");return;}
+  if(file.size>4*1024*1024){alert("اختر صورة حجمها أقل من 4 ميغابايت.");return;}
+  const reader=new FileReader();
+  reader.onload=function(){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement("canvas");
+      const scale=Math.min(1,480/Math.max(img.width,img.height));
+      canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      const dataUrl=canvas.toDataURL("image/jpeg",.78);
+      let prof={};try{prof=JSON.parse(localStorage.getItem("fp_player_profile")||"{}")}catch(e){}
+      prof.photo=dataUrl;
+      try{localStorage.setItem("fp_player_profile",JSON.stringify(prof));}
+      catch(e){alert("تعذر حفظ الصورة. جرّب صورة أصغر.");return;}
+      $("profilePreview").src=dataUrl;$("profilePreview").style.display="block";$("profilePlaceholder").style.display="none";
+      updateProfileSummary(prof);
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+render();showTime();alarmInterval=setInterval(checkAlarm,15000);
+</script>
+</body>
+</html>
